@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFTDARK AI — Grounded Local Assistant</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <div class="brand-name">AFTDARK AI</div>
+          <div class="brand-sub">Grounded Local Assistant</div>
+        </div>
+      </div>
+
+      <button id="btn-new-chat" class="btn primary full">+ New Chat</button>
+
+      <div class="sidebar-label">Conversations</div>
+      <div id="thread-list" class="thread-list"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mode-pill">
+          <span class="dot"></span>
+          <span>Verified Lookup + Honesty Mode</span>
+        </div>
+        <label class="model-picker">
+          <span>Model</span>
+          <select id="model-select"></select>
+        </label>
+      </header>
+
+      <div id="chat-area" class="chat-area">
+        <div id="welcome" class="welcome">
+          <h1>How can I help today?</h1>
+          <p>Factual questions are checked against live Wikipedia data first. If something is unclear or unverified, I'll tell you honestly instead of guessing.</p>
+          <div class="starter-grid">
+            <button class="starter-btn" data-prompt="What are trigonometric identities?">What are trigonometric identities?</button>
+            <button class="starter-btn" data-prompt="What is Stefanini (company)?">What is Stefanini (company)?</button>
+            <button class="starter-btn" data-prompt="Explain SAP ERP">Explain SAP ERP</button>
+            <button class="starter-btn" data-prompt="What are trigo identities?">Test ambiguity: "What are trigo identities?"</button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <footer class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <textarea
+            id="prompt-input"
+            rows="1"
+            placeholder="Ask a question... (Enter to send, Shift+Enter for newline)"
+          ></textarea>
+          <button type="submit" id="btn-send" class="btn primary">Send</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
